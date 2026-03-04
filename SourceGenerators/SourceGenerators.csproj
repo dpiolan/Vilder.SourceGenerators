@@ -18,7 +18,7 @@
 	</Description>
     <PackageReleaseNotes>
 	</PackageReleaseNotes>
-    <Authors>Cat-Lips</Authors>
+    <Authors>Cat-Lips;piolan</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Godot C# SourceGenerator</PackageTags>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
