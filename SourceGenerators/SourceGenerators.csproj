@@ -25,7 +25,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/dpiolan/Vilder.SourceGenerators</RepositoryUrl>
     <PackageProjectUrl>https://github.com/dpiolan/Vilder.SourceGenerators</PackageProjectUrl>
-    <Version>1.0.0-$([System.DateTime]::Now.ToString(yyMMdd-HHmm)).$(Configuration)</Version>
+    <Version>1.0.1-$([System.DateTime]::Now.ToString(yyMMdd-HHmm)).$(Configuration)</Version>
     <!--<Version>2.7.0</Version>-->
   </PropertyGroup>
 
@@ -46,6 +46,9 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[4.8.0]" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" PrivateAssets="all" />
     <PackageReference Include="Scriban" Version="6.5.3" PrivateAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="StatusMachineExtensions\" />
   </ItemGroup>
 
 </Project>
