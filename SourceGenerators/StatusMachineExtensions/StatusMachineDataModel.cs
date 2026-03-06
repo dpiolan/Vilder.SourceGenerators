@@ -34,7 +34,7 @@ internal class StatusMachineDataModel : MemberDataModel
         SetAccess = GetAccessibility(symbol.SetMethod, @default);
         if (enumTypeSymbol.TypeKind == TypeKind.Enum)
         {
-            EnumMembers = enumTypeSymbol.GetMembers().OfType<IFieldSymbol>().Where(_ => _.HasConstantValue && _.IsStatic && _.IsReadOnly).Select(_ => _.Name).ToArray();
+            EnumMembers = enumTypeSymbol.GetMembers().OfType<IFieldSymbol>().Where(_ => _.HasConstantValue).Select(_ => _.Name).ToArray();
         }
     }
 

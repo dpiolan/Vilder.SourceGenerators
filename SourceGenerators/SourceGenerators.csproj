@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <!-- Project Settings -->
   <PropertyGroup>
     <LangVersion>preview</LangVersion>
@@ -10,7 +9,6 @@
     <RootNamespace>GodotSharp.SourceGenerators</RootNamespace>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
   </PropertyGroup>
-
   <!-- Package Settings -->
   <PropertyGroup>
     <Description>
@@ -26,18 +24,16 @@
     <RepositoryUrl>https://github.com/dpiolan/Vilder.SourceGenerators</RepositoryUrl>
     <PackageProjectUrl>https://github.com/dpiolan/Vilder.SourceGenerators</PackageProjectUrl>
     <Version>1.0.1-$([System.DateTime]::Now.ToString(yyMMdd-HHmm)).$(Configuration)</Version>
-    <!--<Version>2.7.0</Version>-->
   </PropertyGroup>
-
   <!-- Package Dependencies -->
   <ItemGroup>
     <EmbeddedResource Include="**\*.scriban" />
+    <EmbeddedResource Include="**\*.sbncs" />
     <None Include="..\README.md" Pack="true" PackagePath="\" />
     <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers\dotnet\cs" />
     <None Include="$(PkgScriban)\lib\netstandard2.0\Scriban.dll" Pack="true" PackagePath="analyzers/dotnet/cs" />
     <None Include="$(PkgCsvTextFieldParser)\lib\netstandard2.0\CsvTextFieldParser.dll" Pack="true" PackagePath="analyzers/dotnet/cs" />
   </ItemGroup>
-
   <!-- Package References -->
   <ItemGroup>
     <PackageReference Include="CsvTextFieldParser" Version="1.2.2" PrivateAssets="all" GeneratePathProperty="true" />
@@ -50,5 +46,4 @@
   <ItemGroup>
     <Folder Include="StatusMachineExtensions\" />
   </ItemGroup>
-
 </Project>

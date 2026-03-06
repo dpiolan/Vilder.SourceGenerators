@@ -1,7 +1,12 @@
-{{- # 预处理命名空间 -}}
-{{- if Namespace -}}
-namespace {{ Namespace }};
-{{- end -}}
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+
+using Godot;
+
+{{~ if Namespace ~}}
+{{~ Namespace ~}}
+{{~ end ~}}
 
 #nullable enable
 partial class {{ ClassName }}
@@ -16,7 +21,6 @@ partial class {{ ClassName }}
             if (EqualityComparer<{{ Type }}>.Default.Equals(_{{ Field }}, value)) return;
             
             bool canTravel = true;
-            // 允许用户通过 partial 方法拦截状态切换
             CanTravel(_{{ Field }}, value, ref canTravel);
             
             if (canTravel)
@@ -28,16 +32,16 @@ partial class {{ ClassName }}
         }
     }
 
-    private Action? _currentProcess = null;
-
     private void _OnTravel({{ Type }} oldValue, {{ Type }} newValue)
     {
         switch (oldValue)
         {
             {{~ for member in EnumMembers ~}}
             case {{ Type }}.{{ member }}:
+            {
                 On{{ member }}LeaveEvent?.Invoke(this, newValue);
                 On{{ member }}Leave(newValue);
+            }
                 break;
             {{~ end ~}}
         }
@@ -46,9 +50,10 @@ partial class {{ ClassName }}
         {
             {{~ for member in EnumMembers ~}}
             case {{ Type }}.{{ member }}:
+            {
                 On{{ member }}EnterEvent?.Invoke(this, oldValue);
                 On{{ member }}Enter(oldValue);
-                _currentProcess = {{ member }}Process;
+            }
                 break;
             {{~ end ~}}
         }
@@ -62,7 +67,6 @@ partial class {{ ClassName }}
     {{~ for member in EnumMembers ~}}
     partial void On{{ member }}Enter({{ Type }} oldValue);
     partial void On{{ member }}Leave({{ Type }} newValue);
-    partial void {{ member }}Process();
 
     public event EventHandler<{{ Type }}>? On{{ member }}EnterEvent;
     public event EventHandler<{{ Type }}>? On{{ member }}LeaveEvent;

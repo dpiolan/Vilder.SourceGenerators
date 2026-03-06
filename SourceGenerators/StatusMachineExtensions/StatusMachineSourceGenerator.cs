@@ -13,7 +13,7 @@ internal class StatusMachineSourceGenerator : SourceGeneratorForDeclaredProperty
     protected override (string GeneratedCode, DiagnosticDetail Error) GenerateCode(Compilation compilation, SyntaxNode node, IPropertySymbol symbol, AttributeData attribute, AnalyzerConfigOptions options)
     {
         string output = null;
-        if (symbol.Type.TypeKind == TypeKind.Enum && symbol is INamedTypeSymbol enumSymbol)
+        if (symbol.Type.TypeKind == TypeKind.Enum && symbol.Type is INamedTypeSymbol enumSymbol)
         {
             var model = new StatusMachineDataModel(symbol, node, enumSymbol);
             Log.Debug($"--- MODEL ---\n{model}\n");
