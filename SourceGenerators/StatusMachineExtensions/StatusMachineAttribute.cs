@@ -1,6 +1,4 @@
-using System;
-
-namespace GodotSharp.SourceGenerators.StatusMachineExtensions;
+namespace Godot;
 
 [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
 public class StatusMachineAttribute : Attribute;
