@@ -19,27 +19,26 @@ partial class {{ ClassName }}
             if (EqualityComparer<{{ Type }}>.Default.Equals(field, value)) return;
             
             bool canTravel = true;
-            CanTravel(field, value, ref canTravel);
+            Can{{ Name }}Travel(field, value, ref canTravel);
             
             if (canTravel)
             {
                 var oldValue = field;
                 field = value;
-                _OnTravel(oldValue, value);
+                _On{{ Name }}Travel(oldValue, value);
             }
         }
     }
-    
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    private void _OnTravel({{ Type }} oldValue, {{ Type }} newValue)
+    private void _On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue)
     {
         switch (oldValue)
         {
             {{~ for member in EnumMembers ~}}
             case {{ Type }}.{{ member }}:
             {
-                On{{ member }}LeaveEvent?.Invoke(this, newValue);
-                On{{ member }}Leave(newValue);
+                On{{ Name }}{{ member }}?.Invoke(this, newValue);
+                On{{ Name }}{{ member }}Leave(newValue);
             }
                 break;
             {{~ end ~}}
@@ -50,24 +49,24 @@ partial class {{ ClassName }}
             {{~ for member in EnumMembers ~}}
             case {{ Type }}.{{ member }}:
             {
-                On{{ member }}EnterEvent?.Invoke(this, oldValue);
-                On{{ member }}Enter(oldValue);
+                On{{ Name }}{{ member }}Enter?.Invoke(this, oldValue);
+                On{{ Name }}{{ member }}Enter(oldValue);
             }
                 break;
             {{~ end ~}}
         }
         
-        OnTravel(oldValue, newValue);
+        On{{ Name }}Travel(oldValue, newValue);
     }
 
-    partial void CanTravel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
-    partial void OnTravel({{ Type }} oldValue, {{ Type }} newValue);
+    partial void Can{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
+    partial void On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue);
     
     {{~ for member in EnumMembers ~}}
-    partial void On{{ member }}Enter({{ Type }} oldValue);
-    partial void On{{ member }}Leave({{ Type }} newValue);
+    partial void On{{ Name }}{{ member }}Enter({{ Type }} oldValue);
+    partial void On{{ Name }}{{ member }}Leave({{ Type }} newValue);
 
-    public event EventHandler<{{ Type }}>? On{{ member }}EnterEvent;
-    public event EventHandler<{{ Type }}>? On{{ member }}LeaveEvent;
+    public event EventHandler<{{ Type }}>? On{{ Name }}{{ member }}EnterEvent;
+    public event EventHandler<{{ Type }}>? On{{ Name }}{{ member }}LeaveEvent;
     {{~ end ~}}
 }

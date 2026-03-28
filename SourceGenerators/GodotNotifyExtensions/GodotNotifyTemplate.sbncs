@@ -22,21 +22,21 @@ partial class {{ClassName}}
         {{SetAccess}}set
         {
             bool canTravel = true;
-            CanTravel(field, value, ref canTravel);
+            Can{{ Name }}Travel(field, value, ref canTravel);
             if(canTravel){
                 var old = field;
                 field = value;
-                OnTravel(old, field);
-                {{ Name }}Changed?.Invoke(old, field);
+                On{{ Name }}Travel(old, field);
+                On{{ Name }}Changed?.Invoke(old, field);
             }
         }
 {{~ end ~}}
     }
 {{~ end ~}}
 
-    partial void CanTravel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
+    partial void Can{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
 
-    partial void OnTravel({{ Type }} oldValue, {{ Type }} newValue);
+    partial void On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue);
 
-    public event EventHandler<{{ Type }}, {{ Type }}>? {{ Name }}Changed;
+    public event EventHandler<{{ Type }}, {{ Type }}>? On{{ Name }}Changed;
 }
