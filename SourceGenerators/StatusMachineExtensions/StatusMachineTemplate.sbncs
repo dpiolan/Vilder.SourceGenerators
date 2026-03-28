@@ -11,22 +11,20 @@ using Godot;
 #nullable enable
 partial class {{ ClassName }}
 {
-    private {{ Type }} _{{ Field }};
-
     {{ Modifiers }} {{ Type }} {{ Name }}
     {
-        get => _{{ Field }};
+        get;
         set
         {
-            if (EqualityComparer<{{ Type }}>.Default.Equals(_{{ Field }}, value)) return;
+            if (EqualityComparer<{{ Type }}>.Default.Equals(field, value)) return;
             
             bool canTravel = true;
-            CanTravel(_{{ Field }}, value, ref canTravel);
+            CanTravel(field, value, ref canTravel);
             
             if (canTravel)
             {
-                var oldValue = _{{ Field }};
-                _{{ Field }} = value;
+                var oldValue = field;
+                field = value;
                 _OnTravel(oldValue, value);
             }
         }

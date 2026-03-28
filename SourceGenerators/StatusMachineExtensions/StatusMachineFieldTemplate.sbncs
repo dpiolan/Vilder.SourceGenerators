@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+
+using Godot;
+
+{{~ if Namespace ~}}
+{{~ Namespace ~}}
+{{~ end ~}}
+
+#nullable enable
+partial class {{ ClassName }}
+{
+
+    {{ Modifiers }} {{ Type }} {{ PropertyName }}
+    {
+        get => {{ Field }};
+        set
+        {
+            if (EqualityComparer<{{ Type }}>.Default.Equals({{ Field }}, value)) return;
+            
+            bool canTravel = true;
+            CanTravel({{ Field }}, value, ref canTravel);
+            
+            if (canTravel)
+            {
+                var oldValue = {{ Field }};
+                {{ Field }} = value;
+                _OnTravel(oldValue, value);
+            }
+        }
+    }
+
+    private void _OnTravel({{ Type }} oldValue, {{ Type }} newValue)
+    {
+        switch (oldValue)
+        {
+            {{~ for member in EnumMembers ~}}
+            case {{ Type }}.{{ member }}:
+            {
+                On{{ member }}LeaveEvent?.Invoke(this, newValue);
+                On{{ member }}Leave(newValue);
+            }
+                break;
+            {{~ end ~}}
+        }
+
+        switch (newValue)
+        {
+            {{~ for member in EnumMembers ~}}
+            case {{ Type }}.{{ member }}:
+            {
+                On{{ member }}EnterEvent?.Invoke(this, oldValue);
+                On{{ member }}Enter(oldValue);
+            }
+                break;
+            {{~ end ~}}
+        }
+        
+        OnTravel(oldValue, newValue);
+    }
+
+    partial void CanTravel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
+    partial void OnTravel({{ Type }} oldValue, {{ Type }} newValue);
+    
+    {{~ for member in EnumMembers ~}}
+    partial void On{{ member }}Enter({{ Type }} oldValue);
+    partial void On{{ member }}Leave({{ Type }} newValue);
+
+    public event EventHandler<{{ Type }}>? On{{ member }}EnterEvent;
+    public event EventHandler<{{ Type }}>? On{{ member }}LeaveEvent;
+    {{~ end ~}}
+}

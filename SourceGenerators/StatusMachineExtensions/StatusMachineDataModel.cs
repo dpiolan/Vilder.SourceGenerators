@@ -11,27 +11,16 @@ internal class StatusMachineDataModel : MemberDataModel
 
     public string Name { get; }
 
-    public string Field { get; }
-
     public string Modifiers { get; }
 
-    public string GetAccess { get; }
-
-    public string SetAccess { get; }
-
     public string[] EnumMembers { get; }
-
-    public string DefaultValue { get; }
 
     public StatusMachineDataModel(IPropertySymbol symbol, SyntaxNode node, INamedTypeSymbol enumTypeSymbol) : base(symbol)
     {
         Type = symbol.Type.ToString();
         Name = symbol.Name;
-        Field = $"{char.ToLower(Name[0])}{Name[1..]}";
         Modifiers = $"{((PropertyDeclarationSyntax)node).Modifiers}";
         var @default = symbol.GetDeclaredAccessibility();
-        GetAccess = GetAccessibility(symbol.GetMethod, @default);
-        SetAccess = GetAccessibility(symbol.SetMethod, @default);
         if (enumTypeSymbol.TypeKind == TypeKind.Enum)
         {
             EnumMembers = enumTypeSymbol.GetMembers().OfType<IFieldSymbol>().Where(_ => _.HasConstantValue).Select(_ => _.Name).ToArray();
@@ -53,14 +42,8 @@ internal class StatusMachineDataModel : MemberDataModel
         {
             yield return $"MemberType: {Type}";
             yield return $"MemberName: {Name}";
-            yield return $"FieldName: {Field}";
-            yield return $"Modifiers: {Modifiers} ({string.Join("/", GetSet())})";
+            yield return $"Modifiers: {Modifiers}";
             yield return $"EnumMembers: {EnumMembers.Join("|")}";
-        }
-        IEnumerable<string> GetSet()
-        {
-            if (GetAccess is not null) yield return $"{GetAccess}get";
-            if (SetAccess is not null) yield return $"{SetAccess}set";
         }
     }
 }
