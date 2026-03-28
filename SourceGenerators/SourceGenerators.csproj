@@ -23,7 +23,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/dpiolan/Vilder.SourceGenerators</RepositoryUrl>
     <PackageProjectUrl>https://github.com/dpiolan/Vilder.SourceGenerators</PackageProjectUrl>
-    <Version>1.0.5-$([System.DateTime]::Now.ToString(yyMMdd-HHmm)).$(Configuration)</Version>
+    <Version>1.1.0-2-$([System.DateTime]::Now.ToString(yyMMdd-HHmm)).$(Configuration)</Version>
   </PropertyGroup>
   <!-- Package Dependencies -->
   <ItemGroup>

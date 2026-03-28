@@ -27,7 +27,7 @@ partial class {{ClassName}}
                 var old = field;
                 field = value;
                 On{{ Name }}Travel(old, field);
-                On{{ Name }}Changed?.Invoke(old, field);
+                On{{ Name }}Changed?.Invoke(this, old, field);
             }
         }
 {{~ end ~}}
@@ -38,5 +38,5 @@ partial class {{ClassName}}
 
     partial void On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue);
 
-    public event EventHandler<{{ Type }}, {{ Type }}>? On{{ Name }}Changed;
+    public event Action<{{ ClassName }},{{ Type }}, {{ Type }}>? On{{ Name }}Changed;
 }
