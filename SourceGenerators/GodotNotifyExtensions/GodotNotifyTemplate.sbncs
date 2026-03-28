@@ -1,0 +1,42 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+
+using Godot;
+
+#nullable enable
+
+{{~ Namespace ~}}
+
+partial class {{ClassName}}
+{
+
+{{~ if Modifiers | string.contains "partial" ~}}
+
+    {{Modifiers}} {{Type}} {{Name}}
+    {
+{{~ if GetAccess ~}}
+        {{GetAccess}}get;
+{{~ end ~}}
+{{~ if SetAccess ~}}
+        {{SetAccess}}set
+        {
+            bool canTravel = true;
+            CanTravel(field, value, ref canTravel);
+            if(canTravel){
+                var old = field;
+                field = value;
+                OnTravel(old, field);
+                {{ Name }}Changed?.Invoke(old, field);
+            }
+        }
+{{~ end ~}}
+    }
+{{~ end ~}}
+
+    partial void CanTravel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
+
+    partial void OnTravel({{ Type }} oldValue, {{ Type }} newValue);
+
+    public event EventHandler<{{ Type }}, {{ Type }}>? {{ Name }}Changed;
+}

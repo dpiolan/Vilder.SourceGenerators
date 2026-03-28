@@ -29,7 +29,8 @@ partial class {{ ClassName }}
             }
         }
     }
-
+    
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     private void _OnTravel({{ Type }} oldValue, {{ Type }} newValue)
     {
         switch (oldValue)
