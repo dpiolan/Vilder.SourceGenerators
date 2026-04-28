@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+
+using Godot;
+
+{{~ if Namespace ~}}
+{{~ Namespace ~}}
+{{~ end ~}}
+
+#nullable enable
+partial class {{ ClassName }}
+{
+    {{ Modifiers }} {{ Type }} {{ Name }}
+    {
+        get;
+        set
+        {
+            if (EqualityComparer<{{ Type }}>.Default.Equals(field, value)) return;
+            
+            bool canTravel = true;
+            Can{{ Name }}Travel(field, value, ref canTravel);
+            
+            if (canTravel)
+            {
+                var oldValue = field;
+                field = value;
+                _On{{ Name }}Travel(oldValue, value);
+            }
+        }
+    }
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+    private void _On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue)
+    {
+        switch (oldValue)
+        {
+            {{~ for member in EnumMembers ~}}
+            case {{ Type }}.{{ member }}:
+            {
+                On{{ Name }}{{ member }}LeaveEvent?.Invoke(this, newValue);
+                On{{ Name }}{{ member }}Leave(newValue);
+            }
+                break;
+            {{~ end ~}}
+        }
+
+        switch (newValue)
+        {
+            {{~ for member in EnumMembers ~}}
+            case {{ Type }}.{{ member }}:
+            {
+                On{{ Name }}{{ member }}EnterEvent?.Invoke(this, oldValue);
+                On{{ Name }}{{ member }}Enter(oldValue);
+            }
+                break;
+            {{~ end ~}}
+        }
+        
+        On{{ Name }}Travel(oldValue, newValue);
+    }
+
+    partial void Can{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue, ref bool canTravel);
+    partial void On{{ Name }}Travel({{ Type }} oldValue, {{ Type }} newValue);
+    
+    {{~ for member in EnumMembers ~}}
+    partial void On{{ Name }}{{ member }}Enter({{ Type }} oldValue);
+    partial void On{{ Name }}{{ member }}Leave({{ Type }} newValue);
+
+    public event EventHandler<{{ Type }}>? On{{ Name }}{{ member }}EnterEvent;
+    public event EventHandler<{{ Type }}>? On{{ Name }}{{ member }}LeaveEvent;
+    {{~ end ~}}
+}
